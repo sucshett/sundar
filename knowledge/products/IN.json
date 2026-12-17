@@ -1,0 +1,32 @@
+{
+  "country": "IN",
+  "currency": "INR",
+  "_status": "Draft from widely sold products on Nykaa, Amazon.in and brand sites. Prices are approximate MRP and must be checked before launch. Formulas change: re-verify ingredients.",
+  "rx_notes": "Adapalene and tretinoin are prescription-only in India: suggest 'ask a dermatologist' instead of listing them.",
+  "products": [
+    {"name": "Simple Kind to Skin Refreshing Facial Wash", "step": "cleanser", "tier": "budget", "approx_price": 350, "skin_types": ["normal", "sensitive", "dry"], "concerns": ["redness_sensitivity"], "key_ingredients": ["glycerin", "vitamin B5"], "pregnancy_ok": true},
+    {"name": "The Derma Co 1% Salicylic Acid Gel Face Wash", "step": "cleanser", "tier": "budget", "approx_price": 350, "skin_types": ["oily", "combination"], "concerns": ["breakouts", "oiliness_pores"], "key_ingredients": ["salicylic acid 1%"], "pregnancy_ok": "ask doctor"},
+    {"name": "Cetaphil Gentle Skin Cleanser", "step": "cleanser", "tier": "mid", "approx_price": 650, "skin_types": ["dry", "sensitive", "normal"], "concerns": ["dryness_dehydration", "redness_sensitivity"], "key_ingredients": ["glycerin", "niacinamide"], "pregnancy_ok": true},
+    {"name": "CeraVe Foaming Cleanser", "step": "cleanser", "tier": "mid", "approx_price": 1200, "skin_types": ["oily", "combination", "normal"], "concerns": ["breakouts", "oiliness_pores"], "key_ingredients": ["ceramides", "niacinamide"], "pregnancy_ok": true},
+    {"name": "CeraVe Hydrating Cleanser", "step": "cleanser", "tier": "mid", "approx_price": 1200, "skin_types": ["dry", "normal", "sensitive"], "concerns": ["dryness_dehydration"], "key_ingredients": ["ceramides", "hyaluronic acid"], "pregnancy_ok": true},
+
+    {"name": "Minimalist Niacinamide 10% + Zinc 1% Serum", "step": "treatment_am", "tier": "budget", "approx_price": 600, "skin_types": ["oily", "combination", "normal"], "concerns": ["oiliness_pores", "breakouts", "dark_spots_uneven_tone"], "key_ingredients": ["niacinamide 10%", "zinc"], "pregnancy_ok": true},
+    {"name": "Minimalist Salicylic Acid 2% Serum", "step": "treatment_pm", "tier": "budget", "approx_price": 550, "skin_types": ["oily", "combination"], "concerns": ["breakouts", "oiliness_pores"], "key_ingredients": ["salicylic acid 2%"], "pregnancy_ok": "ask doctor"},
+    {"name": "Minimalist Alpha Arbutin 2% Serum", "step": "treatment_am", "tier": "budget", "approx_price": 550, "skin_types": ["all"], "concerns": ["dark_spots_uneven_tone"], "key_ingredients": ["alpha arbutin 2%", "hyaluronic acid"], "pregnancy_ok": "ask doctor"},
+    {"name": "Minimalist Azelaic Acid 10% Face Cream", "step": "treatment_am", "tier": "budget", "approx_price": 600, "skin_types": ["all"], "concerns": ["dark_spots_uneven_tone", "redness_sensitivity", "breakouts"], "key_ingredients": ["azelaic acid 10%"], "pregnancy_ok": true},
+    {"name": "Minimalist Retinol 0.3% Face Serum", "step": "treatment_pm", "tier": "budget", "approx_price": 650, "skin_types": ["normal", "oily", "combination", "dry"], "concerns": ["fine_lines_aging", "dark_spots_uneven_tone"], "key_ingredients": ["retinol 0.3%"], "pregnancy_ok": false},
+    {"name": "The Derma Co 10% Vitamin C Face Serum", "step": "treatment_am", "tier": "budget", "approx_price": 600, "skin_types": ["normal", "oily", "combination"], "concerns": ["dark_spots_uneven_tone"], "key_ingredients": ["vitamin C derivative"], "pregnancy_ok": true},
+    {"name": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant", "step": "treatment_pm", "tier": "premium", "approx_price": 3000, "skin_types": ["oily", "combination"], "concerns": ["breakouts", "oiliness_pores"], "key_ingredients": ["salicylic acid 2%"], "pregnancy_ok": "ask doctor"},
+
+    {"name": "Minimalist Vitamin B5 10% Moisturizer", "step": "moisturizer", "tier": "budget", "approx_price": 350, "skin_types": ["oily", "combination"], "concerns": ["oiliness_pores", "breakouts"], "key_ingredients": ["panthenol", "hyaluronic acid"], "pregnancy_ok": true},
+    {"name": "Re'equil Ceramide & Hyaluronic Acid Moisturiser", "step": "moisturizer", "tier": "budget", "approx_price": 500, "skin_types": ["dry", "normal", "sensitive"], "concerns": ["dryness_dehydration", "redness_sensitivity"], "key_ingredients": ["ceramides", "hyaluronic acid"], "pregnancy_ok": true},
+    {"name": "Cetaphil Moisturising Cream", "step": "moisturizer", "tier": "mid", "approx_price": 800, "skin_types": ["dry", "sensitive"], "concerns": ["dryness_dehydration"], "key_ingredients": ["glycerin", "sweet almond oil"], "pregnancy_ok": true},
+    {"name": "Neutrogena Hydro Boost Water Gel", "step": "moisturizer", "tier": "mid", "approx_price": 950, "skin_types": ["oily", "combination", "normal"], "concerns": ["dryness_dehydration"], "key_ingredients": ["hyaluronic acid"], "pregnancy_ok": true},
+    {"name": "CeraVe Moisturising Cream", "step": "moisturizer", "tier": "premium", "approx_price": 1500, "skin_types": ["dry", "sensitive", "normal"], "concerns": ["dryness_dehydration", "redness_sensitivity"], "key_ingredients": ["ceramides", "hyaluronic acid"], "pregnancy_ok": true},
+
+    {"name": "Re'equil Ultra Matte Dry Touch Sunscreen Gel SPF 50", "step": "sunscreen", "tier": "budget", "approx_price": 600, "skin_types": ["oily", "combination"], "concerns": ["all"], "key_ingredients": ["chemical filters"], "pregnancy_ok": true, "notes": "Matte finish suits hot, humid climates."},
+    {"name": "Minimalist SPF 50 Sunscreen", "step": "sunscreen", "tier": "budget", "approx_price": 400, "skin_types": ["all"], "concerns": ["all"], "key_ingredients": ["chemical filters"], "pregnancy_ok": true},
+    {"name": "Neutrogena Ultra Sheer Sunscreen SPF 50+", "step": "sunscreen", "tier": "mid", "approx_price": 800, "skin_types": ["normal", "oily", "combination"], "concerns": ["all"], "key_ingredients": ["chemical filters"], "pregnancy_ok": true},
+    {"name": "La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF 50+", "step": "sunscreen", "tier": "premium", "approx_price": 2000, "skin_types": ["all"], "concerns": ["all", "dark_spots_uneven_tone"], "key_ingredients": ["Mexoryl 400"], "pregnancy_ok": true}
+  ]
+}

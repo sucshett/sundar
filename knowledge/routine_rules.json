@@ -1,0 +1,41 @@
+{
+  "_about": "How Sundar builds a routine from concerns. Cosmetic guidance only.",
+  "steps": {
+    "AM": ["cleanser", "treatment_am", "moisturizer", "sunscreen"],
+    "PM": ["cleanser", "treatment_pm", "moisturizer"]
+  },
+  "step_limits": {
+    "minimal": "3 steps AM, 3 PM: one active total",
+    "standard": "4 AM, 3-4 PM: up to two actives, one AM and one PM"
+  },
+  "order_rule": "Thinnest to thickest: water-like serums, then creams, then sunscreen last in the morning.",
+  "conflicts": [
+    {"pair": ["retinoid", "AHA/BHA acids"], "rule": "Not the same night. Alternate nights."},
+    {"pair": ["retinoid", "benzoyl peroxide"], "rule": "Benzoyl peroxide AM, retinoid PM (adapalene is an exception and can combine)."},
+    {"pair": ["vitamin C (L-ascorbic acid)", "AHA/BHA acids"], "rule": "Vitamin C AM, acids PM."},
+    {"pair": ["two exfoliating acids", "any scrub"], "rule": "Only one exfoliant at a time."},
+    {"pair": ["any two new actives"], "rule": "Introduce one new product every 2 weeks so reactions can be traced."}
+  ],
+  "introduce_slowly": {
+    "retinoid": "Week 1-2: 2 nights. Week 3-4: 3 nights. Then every other night, then nightly if no irritation.",
+    "acids": "2-3 times a week to start.",
+    "patch_test": "Apply behind the ear or on the jaw for 3 nights before the full face."
+  },
+  "pregnancy_breastfeeding": {
+    "avoid": ["retinoids (retinol, retinal, adapalene, tretinoin)", "high-strength salicylic acid peels", "hydroquinone"],
+    "generally_ok": ["azelaic acid", "niacinamide", "vitamin C", "hyaluronic acid", "ceramides", "mineral sunscreen"],
+    "message": "Check any routine with your doctor while pregnant or breastfeeding."
+  },
+  "sensitive_skin": "Fragrance-free products only, one active at most, start at lowest strength.",
+  "climate": {
+    "hot_humid": "Gel moisturizers, lightweight fluid sunscreen.",
+    "cold_dry": "Cream moisturizers, add a hydrating serum.",
+    "high_uv": "SPF 50, reapply every 2 hours outdoors."
+  },
+  "red_flags_stop_and_refer": [
+    "a mole or spot that changes in size, shape or color, bleeds, or itches",
+    "painful deep cysts",
+    "sudden swelling, hives or burning after a product",
+    "open sores that don't heal in 3 weeks"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "_about": "Sundar skin knowledge base: concern -> ingredients. Cosmetic guidance only, not diagnosis. Reviewed by: (pending dermatologist review).",
+  "skin_types": {
+    "oily": "Shiny all over by midday, visible pores, prone to breakouts.",
+    "dry": "Feels tight after washing, flaky patches, rarely shiny.",
+    "combination": "Oily T-zone (forehead, nose, chin), normal or dry cheeks.",
+    "normal": "Comfortable most of the day, few concerns.",
+    "sensitive": "Stings, itches or reddens easily with new products. Can overlap with any type."
+  },
+  "concerns": {
+    "breakouts": {
+      "visible_signs": ["red or white bumps", "blackheads", "whiteheads"],
+      "helps": [
+        {"ingredient": "salicylic acid (BHA) 0.5-2%", "why": "Oil-soluble, clears inside pores", "when": "PM or AM, start 3x/week"},
+        {"ingredient": "benzoyl peroxide 2.5-5%", "why": "Kills acne bacteria", "when": "Short contact or leave-on, can bleach fabric"},
+        {"ingredient": "adapalene 0.1%", "why": "Retinoid that prevents clogged pores", "when": "PM only, pea-size, start every 3rd night"},
+        {"ingredient": "niacinamide 4-5%", "why": "Calms redness, balances oil", "when": "AM or PM"},
+        {"ingredient": "azelaic acid 10-20%", "why": "Calms bumps and marks, gentle", "when": "AM or PM"}
+      ],
+      "avoid": ["heavy oils like coconut oil on the face", "harsh scrubs", "picking"],
+      "see_doctor_if": ["painful deep cysts or nodules", "scarring", "no improvement after 12 weeks of a consistent routine", "sudden adult acne with irregular periods or excess hair growth"]
+    },
+    "dark_spots_uneven_tone": {
+      "visible_signs": ["dark marks after breakouts", "sun spots", "patchy darker areas"],
+      "helps": [
+        {"ingredient": "sunscreen SPF 30+ broad spectrum", "why": "Without it nothing else works", "when": "Every morning, reapply outdoors"},
+        {"ingredient": "vitamin C (L-ascorbic acid 10-20% or derivatives)", "why": "Brightens, antioxidant", "when": "AM under sunscreen"},
+        {"ingredient": "niacinamide 4-5%", "why": "Reduces pigment transfer", "when": "AM or PM"},
+        {"ingredient": "azelaic acid 10-20%", "why": "Fades marks, safe in pregnancy", "when": "AM or PM"},
+        {"ingredient": "alpha arbutin 1-2%", "why": "Gentle brightener", "when": "AM or PM"},
+        {"ingredient": "tranexamic acid 2-5%", "why": "Targets stubborn patches", "when": "AM or PM"},
+        {"ingredient": "retinoids", "why": "Speeds turnover", "when": "PM only"}
+      ],
+      "avoid": ["skin-bleaching creams with hydroquinone above 2% or mercury or steroids bought without a prescription", "lemon juice and DIY acids"],
+      "notes": "Darker skin tones get dark marks more easily and slower to fade. Go gentle: irritation itself causes more dark marks.",
+      "see_doctor_if": ["patches on both cheeks that keep returning (possible melasma)", "a spot that changes shape, color or size, bleeds or itches"]
+    },
+    "redness_sensitivity": {
+      "visible_signs": ["flushed cheeks or nose", "visible small veins", "stinging with products"],
+      "helps": [
+        {"ingredient": "ceramides", "why": "Repairs the skin barrier", "when": "AM and PM"},
+        {"ingredient": "centella asiatica", "why": "Soothes", "when": "AM or PM"},
+        {"ingredient": "azelaic acid 10-15%", "why": "Calms redness", "when": "AM or PM"},
+        {"ingredient": "mineral sunscreen (zinc oxide)", "why": "Less likely to sting", "when": "AM"}
+      ],
+      "avoid": ["fragrance", "essential oils", "alcohol-heavy toners", "strong acids", "scrubs"],
+      "see_doctor_if": ["persistent redness with bumps (possible rosacea)", "rash, swelling or hives after a product"]
+    },
+    "oiliness_pores": {
+      "visible_signs": ["shine", "enlarged visible pores"],
+      "helps": [
+        {"ingredient": "niacinamide 4-5%", "why": "Reduces shine", "when": "AM or PM"},
+        {"ingredient": "salicylic acid", "why": "Clears pores", "when": "PM, 2-3x/week"},
+        {"ingredient": "retinoids", "why": "Refines texture over months", "when": "PM"},
+        {"ingredient": "lightweight gel moisturizer", "why": "Oily skin still needs moisture", "when": "AM and PM"}
+      ],
+      "avoid": ["skipping moisturizer", "over-washing (more than twice a day)"]
+    },
+    "dryness_dehydration": {
+      "visible_signs": ["flaking", "tightness", "dull look", "fine dryness lines"],
+      "helps": [
+        {"ingredient": "hyaluronic acid or glycerin", "why": "Draws in water", "when": "On damp skin, AM and PM"},
+        {"ingredient": "ceramides", "why": "Seals moisture in", "when": "AM and PM"},
+        {"ingredient": "squalane", "why": "Light, non-greasy oil", "when": "PM"},
+        {"ingredient": "urea 5-10%", "why": "Softens rough patches", "when": "PM"}
+      ],
+      "avoid": ["foaming cleansers with sulfates", "hot water", "alcohol toners"]
+    },
+    "fine_lines_aging": {
+      "visible_signs": ["fine lines around eyes and forehead", "loss of firmness"],
+      "helps": [
+        {"ingredient": "sunscreen SPF 30+", "why": "Prevents most visible aging", "when": "Every morning"},
+        {"ingredient": "retinol 0.25-1% or retinal", "why": "Best-proven over-the-counter anti-aging ingredient", "when": "PM only, start 2x/week"},
+        {"ingredient": "peptides", "why": "Gentle support for firmness", "when": "AM or PM"},
+        {"ingredient": "vitamin C", "why": "Antioxidant, brightens", "when": "AM"}
+      ]
+    },
+    "under_eye_darkness": {
+      "visible_signs": ["dark circles"],
+      "helps": [
+        {"ingredient": "caffeine", "why": "Temporary de-puffing", "when": "AM"},
+        {"ingredient": "niacinamide or vitamin C eye products", "why": "Mild brightening", "when": "AM or PM"},
+        {"ingredient": "sunscreen around eyes", "why": "Prevents darkening", "when": "AM"}
+      ],
+      "notes": "Often genetic or structural, so products help only a little. Set honest expectations."
+    }
+  }
+}
