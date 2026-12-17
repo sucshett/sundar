@@ -287,7 +287,7 @@ $('skip1').onclick=()=>{resetShots();qi=0;qshow();show(2)};
 // photos
 for(const k of ['front','left','right'])$('f_'+k).addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
- try{shots[k]=await shrink(f,k==='front'?2000:1500);if(k==='front')photo=shots.front;const u=URL.createObjectURL(shots[k]);$('d_'+k).innerHTML=`<img src="${u}" alt="${SL[k][0]} selfie"><p class="small" style="margin-top:8px">${SL[k][0]} · tap to retake</p>`}
+ try{S.noMakeup=false;shots[k]=await shrink(f,k==='front'?2000:1500);if(k==='front')photo=shots.front;const u=URL.createObjectURL(shots[k]);$('d_'+k).innerHTML=`<img src="${u}" alt="${SL[k][0]} selfie"><p class="small" style="margin-top:8px">${SL[k][0]} · tap to retake</p>`}
  catch(err){$('d_'+k).innerHTML='<p>That image could not be read. Try a JPEG or PNG.</p>'}
 });
 function shrink(f,m=1600){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{r=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.92)};img.onerror=no;img.src=URL.createObjectURL(f)})}
@@ -300,16 +300,16 @@ async function aiAnalyze(){
  try{const lim=await sample.limits();if(!lim?.images)return null}catch(e){return null}
  const keys=Object.keys(C);
  const prompt=`You are a careful cosmetic skin analyst for a skincare app. Look closely at the attached selfies (in order: ${['front','left side','right side'].filter(k=>shots[k.split(' ')[0]]).join(', ')}) and rate ONLY visible cosmetic skin signs. Zoom in mentally on each zone: forehead, nose, each cheek, jawline, chin, under-eyes. Use the side photos for cheeks and jawline. This is not a diagnosis. You MAY flag possible conditions from the allowed list when the visible pattern fits (for example symmetrical brown patches on both cheeks suggest possible melasma; an itchy red patch with sharp edges after a new product suggests possible contact dermatitis). Only flag what the photos and quiz answers support; most people have zero to two. Never say a condition is confirmed. If you flag two or more possible conditions, or one that could easily be confused with another on the allowed list, add 2 to 4 follow_up_questions a dermatologist would ask to tell them apart (for example: does it get darker in the sun or during pregnancy or on birth control; does it itch; did it start after a new product; does your face flush with heat or spicy food; does it flake on eyebrows or scalp too). Otherwise return an empty list. Don't repeat questions the quiz already answered. Be equally careful on every skin tone; on deeper skin, redness can look darker or purple-brown rather than pink, and dark marks are common. Never comment on attractiveness, weight or features.
-Quiz answers from the person: ${JSON.stringify(S.ans)}.
+Quiz answers from the person: ${JSON.stringify(S.ans)}.${S.noMakeup?' The person has confirmed they are NOT wearing makeup: set makeup to "none".':''}
 Return JSON only, with this shape:
-{"makeup":"none|light|heavy","makeup_signs":"what you see if any, e.g. even matte finish hiding texture, foundation line at jaw, concealer under eyes, eyeliner, lipstick, blush","filtered":true|false,"photo_usable":true|false,"photo_issue":"short reason if not usable or if lighting/makeup/filters reduce accuracy, else empty",
+{"makeup":"none|light|heavy","makeup_confidence":"low|medium|high","camera_smoothing":true|false,"makeup_signs":"what you see if any, e.g. even matte finish hiding texture, foundation line at jaw, concealer under eyes, eyeliner, lipstick, blush","filtered":true|false,"photo_usable":true|false,"photo_issue":"short reason if not usable or if lighting/makeup/filters reduce accuracy, else empty",
 "skin_type":"oily|combination|normal|dry","sensitive":true|false,
 "concerns":{${keys.map(k=>`"${k}":{"score":0-3,"confidence":"low|medium|high","zones":["forehead|nose|left_cheek|right_cheek|chin|under_eyes"],"details":["short specific findings from the allowed list for this concern"],"note":"one short plain sentence"}`).join(',')}},
 "possible_conditions":[{"key":"one of: ${Object.keys(COND).join(', ')}","likelihood":"possible|likely","why":"the specific visible signs (and quiz answers) that point to it, one plain sentence"}],
 "follow_up_questions":[{"q":"short plain question","options":["2 to 4 short answers"],"tells_apart":"which condition keys this helps separate"}],
 "red_flags":["only if you see something that needs a dermatologist: a mole or spot that looks irregular, deep painful-looking cysts, open sores, widespread rash. Empty list otherwise"],
 "summary":"two warm, plain sentences about where their skin is today and what to focus on first"}
-FIRST check for makeup and beauty filters very carefully: foundation, BB cream, concealer, powder, blush, eye makeup, lipstick, or a smoothing/beauty filter (unnaturally uniform skin, no visible pores or texture). Even light base makeup counts as "light". If makeup or a filter is present, say so and set every concern confidence to "low", because makeup hides breakouts, redness, dark spots and texture.
+Check for makeup, but only report it when you see CLEAR, SPECIFIC evidence: a colour line or mismatch between face and neck or jaw, visible eyeliner, mascara clumps or eyeshadow colour, lipstick or gloss that is clearly not natural lip colour, blush patches, a powdery or cakey sheen, or concealer that is lighter than surrounding skin. These are NOT evidence of makeup on their own: smooth or even-looking skin, good lighting, naturally dark lashes or brows, natural lip colour, a healthy glow, or low photo detail. Phone cameras often smooth skin automatically; if skin looks soft but there is no specific makeup sign, set makeup to "none" and camera_smoothing to true instead. Set filtered true only for an obvious beauty filter or editing (blurred plastic-looking skin, reshaped features, added effects). When unsure, choose "none" and makeup_confidence "low". If makeup is clearly present, set every concern confidence to "low".
 Allowed details per concern (pick only what you see, add approximate counts where useful, e.g. "about 6 blackheads on nose"):
 breakouts: blackheads, whiteheads, small red bumps, pus-filled spots, deep painful-looking bumps, clustered on jawline, clustered on forehead.
 dark_spots_uneven_tone: marks left by past spots, sun spots, symmetrical patches on both cheeks, darker around mouth or eyes, uneven overall tone.
@@ -489,17 +489,20 @@ $('analyze').onclick=async()=>{
  let mi=0;$('loadMsg').textContent=msgs[0];$('loadSub').textContent=photo?'This takes about 30 seconds':'';clearInterval(S.mt);S.mt=setInterval(()=>{mi=(mi+1)%msgs.length;$('loadMsg').textContent=msgs[mi]},3200);
  let R=null;
  if(!(S.forceGo&&S.pending)){try{R=await aiAnalyze()}catch(e){R=null}}
- if(R&&R.concerns&&!S.forceGo&&(R.makeup==='light'||R.makeup==='heavy'||R.filtered)){
+ if(R&&R.concerns&&!S.forceGo&&!S.noMakeup&&((R.makeup==='heavy')||(R.makeup==='light'&&R.makeup_confidence==='high')||R.filtered)){
   clearInterval(S.mt);S.pending=R;$('loading').hidden=true;$('results').hidden=false;
-  $('results').innerHTML=`<div class="card" style="max-width:640px;margin:auto;text-align:center"><h2>${R.filtered&&R.makeup==='none'?'This photo looks filtered':'Looks like you\'re wearing makeup'}</h2>
+  $('results').innerHTML=`<div class="card" style="max-width:640px;margin:auto;text-align:center"><h2>${R.filtered&&R.makeup==='none'?'This photo looks filtered':'Are you wearing makeup?'}</h2>
   <p class="lead" style="margin:auto">${esc(R.makeup_signs||'')} Makeup and beauty filters hide spots, redness, dark marks and texture, so the reading would not be accurate.</p>
   <p>For the best result, wash your face, wait 10 minutes, and retake the selfie in daylight with the camera's beauty mode off.</p>
-  <div class="row" style="justify-content:center"><button id="retake">Retake selfie</button><button class="ghost" id="anyway">Continue anyway</button></div></div>`;
+  <div class="row" style="justify-content:center"><button id="retake">Retake selfie</button><button class="ghost" id="nomk">I'm not wearing makeup</button><button class="ghost" id="anyway">Continue anyway</button></div></div>`;
   $('retake').onclick=()=>{resetShots();show(1)};
   $('anyway').onclick=()=>{S.forceGo=true;$('analyze').click()};
+  $('nomk').onclick=()=>{S.noMakeup=true;S.pending=null;S.forceGo=false;$('analyze').click()};
   return;
  }
- if(S.forceGo&&S.pending){R=S.pending;R.photo_issue=(R.photo_issue?R.photo_issue+' ':'')+'Analyzed with makeup or a filter on, so results may miss breakouts, redness and dark spots.'}
+ if(S.forceGo&&S.pending){R=S.pending;if(!S.userSaidNoMakeup)R.photo_issue=(R.photo_issue?R.photo_issue+' ':'')+'Analyzed with makeup or a filter on, so results may miss breakouts, redness and dark spots.'}
+ S.userSaidNoMakeup=false;
+ if(R&&R.camera_smoothing&&R.makeup!=='heavy'&&!/smooth/i.test(R.photo_issue||''))R.photo_issue=(R.photo_issue?R.photo_issue+' ':'')+'Your phone camera may smooth skin automatically, so fine texture and small spots can be missed. Turning off beauty or portrait mode helps.';
  S.forceGo=false;S.pending=null;
  if(R&&R.concerns){for(const k in C){R.concerns[k]=R.concerns[k]||{score:0,confidence:'low',zones:[]};R.concerns[k].score=Math.max(0,Math.min(3,Math.round(+R.concerns[k].score||0)));if(S.ans.worries.includes(k)&&R.concerns[k].score<1)R.concerns[k].score=1}
   if(!R.skin_type)R.skin_type=S.ans.feel;if(S.ans.sens==='yes')R.sensitive=true}
